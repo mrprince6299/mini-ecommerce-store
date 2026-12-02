@@ -1,27 +1,25 @@
-# Cartlane — Mini E-Commerce Store
+# Cartlane — Modern Lifestyle E-Commerce Storefront
 
-An interactive mini e-commerce web application built with **HTML5**, **CSS3**, **Vanilla JavaScript (ES6+)**, and **LocalStorage** for InternCircle Project 05.
+A redesigned, editorial mini e-commerce web application built with **HTML5**, **CSS3**, **Vanilla JavaScript (ES6+)**, and **LocalStorage** for InternCircle Project 05.
 
 ## Features
 
-- **Dynamic product catalog**: Renders 8 products from a centralized `PRODUCTS` array with local SVG product illustrations and INR (`₹`) formatting via `Intl.NumberFormat`.
-- **Category filtering & live search**: Filter by `All Products`, `Accessories`, `Home & Living`, `Tech Essentials`, or `Lifestyle`, and search by product name, category, or description.
-- **Interactive shopping cart drawer**: Add items, increment/decrement quantities, auto-remove at zero, remove items directly, and calculate item counts and subtotals automatically.
-- **LocalStorage persistence**: Saves cart state under `cartlane_cart_v1` with safe recovery for empty or malformed storage data.
-- **Checkout preview modal**: Displays itemized order summary, validates customer name, email, and address, and generates a demo order reference without processing real payments.
-- **Accessible & responsive**: Semantic landmarks, keyboard `Escape` handling for drawer/modal/mobile menu, ARIA live announcements, and `prefers-reduced-motion` support across `320px`–`1440px`.
+- **Editorial Storefront**: Rotating announcement bar, sticky header with search/account/wishlist/cart controls, full-width lifestyle hero, 6 category tiles, Best Sellers, Promotional Workspace Edit banner, New Arrivals, Trending Collection, Why Choose Cartlane, Sample Customer Reviews, Editorial Brand Story, and Newsletter demo.
+- **Real Local Product Photography**: 21 unique photographs stored locally in `assets/`.
+- **Advanced Filtering & Sorting**: Filter by category, price range, and minimum rating; search with live product suggestions; sort by Featured, Price (Low–High / High–Low), Popularity, or Newest.
+- **Product Quick-View Modal**: Variant selection, quantity picker, `Add to Cart`, `Buy Now`, delivery/return demo info, Related Products, and automatic Recently Viewed tracking.
+- **Persistent Wishlist & Shopping Cart**: Saved in `localStorage` (`cartlane_wishlist_v1`, `cartlane_cart_v1`, `cartlane_recent_v1`) with live badge counts, quantity controls, savings calculation, and shipping threshold (`Free` over ₹1,999).
+- **Multi-Step Checkout Preview**: 3-step validated checkout (Customer Info → Shipping Address → Order Summary & Demo Payment Method) with honest demo confirmation.
 
-## Technologies
+## Photography & Attribution
 
-- HTML5, CSS3 (Flexbox, CSS Grid, Custom Properties), Vanilla JavaScript (ES6+), Browser `localStorage`
+All 21 product and lifestyle photographs stored locally in `assets/` were sourced via the [Openverse](https://openverse.org/) public catalog under commercial-use permissive licenses (including `rawpixel`, `StockSnap`, `WordPress Photo Directory`, and `Wikimedia Commons`).
 
 ## Project Structure
 
 ```text
 project-05/
-├── assets/
-│   ├── hero-essentials.svg
-│   └── p-*.svg
+├── assets/          # 21 local product & lifestyle photographs
 ├── index.html
 ├── styles.css
 ├── script.js
@@ -32,12 +30,12 @@ project-05/
 ## Run Locally
 
 ```bash
-python -m http.server 4176 --directory M:\internsip\project-05
+python -m http.server 4177 --directory M:\internsip\project-05
 ```
 
-Then open `http://localhost:4176` in your browser.
+Then open `http://localhost:4177` in your browser.
 
 ## Live Demo
 
-- GitHub: `https://github.com/mrprince6299/mini-ecommerce-store`
-- Live Website: `https://mini-ecommerce-store-khaki.vercel.app`
+- **GitHub Repository**: https://github.com/mrprince6299/mini-ecommerce-store
+- **Live Website**: https://mini-ecommerce-store-khaki.vercel.app

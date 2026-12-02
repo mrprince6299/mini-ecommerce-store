@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Cartlane — Thoughtful everyday essentials with interactive category filtering, search, and a persistent shopping cart." />
-  <title>Cartlane — Everyday Essentials</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='5' fill='%231F4E3D'/%3E%3Cpath d='M7 9h10l-1 9H8L7 9Z' stroke='%23FAF8F4' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M9.5 9V7.5a2.5 2.5 0 0 1 5 0V9' stroke='%23FAF8F4' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta name="description" content="Cartlane — Modern lifestyle e-commerce storefront featuring curated home, workspace, travel, and tech essentials." />
+  <title>Cartlane — Curated Everyday Essentials</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='5' fill='%231F4E3D'/%3E%3Cpath d='M7 9.5h10l-1 8.5H8L7 9.5Z' stroke='%23FAF8F4' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M9.5 9.5V8a2.5 2.5 0 0 1 5 0v1.5' stroke='%23FAF8F4' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <div class="announcement-bar">
-    <div class="container">
-      <p>Thoughtful essentials. Better everyday living.</p>
+  <!-- A. Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Store announcements">
+    <div class="container announcement-inner">
+      <p id="announcement-text">Complimentary shipping on orders over ₹1,999 · Thoughtful everyday essentials</p>
     </div>
   </div>
 
+  <!-- B. Premium Navigation -->
   <header id="top" class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Cartlane home">
@@ -30,10 +32,11 @@
 
       <nav class="primary-nav" aria-label="Primary navigation">
         <ul class="nav-list">
-          <li><a href="#shop" class="nav-link" data-nav="shop">Shop</a></li>
-          <li><a href="#shop" class="nav-link" data-nav="new-arrivals">New Arrivals</a></li>
-          <li><a href="#categories" class="nav-link" data-nav="categories">Categories</a></li>
-          <li><a href="#about" class="nav-link" data-nav="about">About</a></li>
+          <li><a href="#shop" class="nav-link">Shop</a></li>
+          <li><a href="#categories" class="nav-link">Categories</a></li>
+          <li><a href="#new-arrivals" class="nav-link">New Arrivals</a></li>
+          <li><a href="#best-sellers" class="nav-link">Best Sellers</a></li>
+          <li><a href="#about-brand" class="nav-link">About</a></li>
         </ul>
       </nav>
 
@@ -45,13 +48,27 @@
           </svg>
         </button>
 
+        <button type="button" id="nav-account-btn" class="icon-btn" aria-label="Account preview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+
+        <button type="button" id="open-wishlist-btn" class="icon-btn badge-btn" aria-label="Open wishlist, 0 items">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+          </svg>
+          <span id="wishlist-count-badge" class="count-pill">0</span>
+        </button>
+
         <button type="button" id="open-cart-btn" class="cart-trigger" aria-label="Open shopping cart, 0 items">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6 8h12l-1 12H7L6 8Z"></path>
             <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
           </svg>
           <span class="cart-trigger-label">Cart</span>
-          <span id="cart-count-badge" class="cart-badge">0</span>
+          <span id="cart-count-badge" class="count-pill count-pill-inline">0</span>
         </button>
 
         <button
@@ -73,10 +90,11 @@
       <div class="container">
         <nav aria-label="Mobile navigation">
           <ul class="mobile-nav-list">
-            <li><a href="#shop" class="mobile-nav-link" data-nav="shop">Shop</a></li>
-            <li><a href="#shop" class="mobile-nav-link" data-nav="new-arrivals">New Arrivals</a></li>
-            <li><a href="#categories" class="mobile-nav-link" data-nav="categories">Categories</a></li>
-            <li><a href="#about" class="mobile-nav-link" data-nav="about">About</a></li>
+            <li><a href="#shop" class="mobile-nav-link">Shop</a></li>
+            <li><a href="#categories" class="mobile-nav-link">Categories</a></li>
+            <li><a href="#new-arrivals" class="mobile-nav-link">New Arrivals</a></li>
+            <li><a href="#best-sellers" class="mobile-nav-link">Best Sellers</a></li>
+            <li><a href="#about-brand" class="mobile-nav-link">About</a></li>
           </ul>
         </nav>
       </div>
@@ -84,89 +102,306 @@
   </header>
 
   <main id="main-content">
+    <!-- C. Large Editorial Hero Section -->
     <section class="hero-section" aria-labelledby="hero-heading">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Curated Everyday Objects</p>
-          <h1 id="hero-heading" class="hero-title">Everyday objects, thoughtfully made.</h1>
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <p class="eyebrow">Autumn / Winter Collection</p>
+          <h1 id="hero-heading" class="hero-title">Objects of quiet utility for modern living.</h1>
           <p class="hero-subtitle">
-            Durable desk tools, carry essentials, and quiet home goods designed for daily use without visual clutter.
+            Cartlane curates durable leather carry goods, stoneware, workspace tools, and travel essentials crafted with restraint and lasting materials.
           </p>
-          <div class="hero-actions">
-            <a href="#shop" class="btn btn-primary">Shop Collection</a>
+          <div class="hero-cta-group">
+            <a href="#shop" class="btn btn-primary btn-lg">Shop Now</a>
+            <a href="#categories" class="btn btn-outline btn-lg">Explore Collection</a>
+          </div>
+          <div class="hero-metrics" aria-label="Collection highlights">
+            <div><strong>12+</strong><span>Curated pieces</span></div>
+            <div><strong>6</strong><span>Core categories</span></div>
+            <div><strong>₹1,999+</strong><span>Free demo shipping</span></div>
           </div>
         </div>
         <div class="hero-media">
           <img
-            src="assets/hero-essentials.svg"
-            alt="Curated Cartlane desk and carry essentials including a canvas tote, ceramic mug, and linen notebook"
-            width="640"
-            height="480"
+            src="assets/hero-lifestyle.jpg"
+            alt="Minimalist sunlit interior featuring Cartlane home and workspace essentials"
+            width="900"
+            height="640"
           />
         </div>
       </div>
     </section>
 
-    <section id="shop" class="catalog-section" aria-labelledby="catalog-heading">
+    <!-- D. Shop by Category -->
+    <section id="categories" class="section-block" aria-labelledby="categories-heading">
       <div class="container">
-        <div class="catalog-header">
+        <div class="section-head">
           <div>
-            <h2 id="catalog-heading" class="section-title">Product Catalog</h2>
-            <p id="catalog-count" class="section-subtitle">Showing all 8 products</p>
+            <p class="eyebrow">Browse</p>
+            <h2 id="categories-heading" class="section-title">Shop by Category</h2>
+          </div>
+          <a href="#shop" class="text-link">View all products &rarr;</a>
+        </div>
+        <div id="category-tiles-grid" class="category-tiles-grid"></div>
+      </div>
+    </section>
+
+    <!-- E. Best Sellers Showcase -->
+    <section id="best-sellers" class="section-block section-alt" aria-labelledby="best-sellers-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Customer Favorites</p>
+            <h2 id="best-sellers-heading" class="section-title">Best Sellers</h2>
+          </div>
+          <button type="button" id="view-bestsellers-btn" class="text-link">Sort by popularity &rarr;</button>
+        </div>
+        <div id="best-sellers-grid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- F. Promotional Editorial Banner -->
+    <section class="promo-section" aria-labelledby="promo-heading">
+      <div class="container">
+        <div class="promo-banner">
+          <div class="promo-copy">
+            <p class="eyebrow eyebrow-light">The Workspace Edit</p>
+            <h2 id="promo-heading" class="promo-title">Elevate your desk with solid wood, anodized aluminum, and warm lighting.</h2>
+            <p class="promo-text">Save up to 20% on selected workspace and tech essentials in our seasonal edit.</p>
+            <button type="button" id="promo-shop-btn" class="btn btn-light">Shop Workspace</button>
+          </div>
+          <div class="promo-media">
+            <img
+              src="assets/promo-banner.jpg"
+              alt="Clean modern workspace desk with laptop and accessories"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Filterable & Sortable Catalog -->
+    <section id="shop" class="section-block" aria-labelledby="catalog-heading">
+      <div class="container">
+        <div class="catalog-top">
+          <div>
+            <p class="eyebrow">Complete Storefront</p>
+            <h2 id="catalog-heading" class="section-title">All Products</h2>
+            <p id="catalog-count" class="section-subtitle">Showing 12 of 12 products</p>
           </div>
 
-          <div class="search-wrap">
-            <label for="product-search" class="sr-only">Search products by name or category</label>
-            <input
-              id="product-search"
-              type="search"
-              class="search-input"
-              placeholder="Search products or categories..."
-              autocomplete="off"
-              maxlength="80"
-            />
-            <button type="button" id="clear-search-btn" class="clear-search-btn" hidden>Clear</button>
+          <div class="catalog-search-box">
+            <label for="product-search" class="sr-only">Search products</label>
+            <div class="search-input-wrap">
+              <input
+                id="product-search"
+                type="search"
+                class="search-input"
+                placeholder="Search products, materials, or categories..."
+                autocomplete="off"
+                maxlength="80"
+              />
+              <button type="button" id="clear-search-btn" class="clear-search-btn" hidden>Clear</button>
+              <ul id="search-suggestions" class="search-suggestions" role="listbox" aria-label="Search suggestions" hidden></ul>
+            </div>
           </div>
         </div>
 
-        <div id="categories" class="category-bar" role="group" aria-label="Filter by category">
-          <button type="button" class="category-btn is-active" data-category="All Products" aria-pressed="true">All Products</button>
-          <button type="button" class="category-btn" data-category="Accessories" aria-pressed="false">Accessories</button>
-          <button type="button" class="category-btn" data-category="Home & Living" aria-pressed="false">Home &amp; Living</button>
-          <button type="button" class="category-btn" data-category="Tech Essentials" aria-pressed="false">Tech Essentials</button>
-          <button type="button" class="category-btn" data-category="Lifestyle" aria-pressed="false">Lifestyle</button>
+        <div class="filter-toolbar">
+          <div id="category-pills" class="category-pills" role="group" aria-label="Filter by category"></div>
+
+          <div class="filter-selects">
+            <div class="select-field">
+              <label for="price-filter">Price</label>
+              <select id="price-filter">
+                <option value="all">All Prices</option>
+                <option value="under-1000">Under ₹1,000</option>
+                <option value="1000-2000">₹1,000 – ₹2,000</option>
+                <option value="above-2000">Above ₹2,000</option>
+              </select>
+            </div>
+
+            <div class="select-field">
+              <label for="rating-filter">Rating</label>
+              <select id="rating-filter">
+                <option value="0">All Ratings</option>
+                <option value="4.5">4.5★ &amp; above</option>
+                <option value="4.0">4.0★ &amp; above</option>
+              </select>
+            </div>
+
+            <div class="select-field">
+              <label for="sort-select">Sort by</label>
+              <select id="sort-select">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="popular">Popularity</option>
+                <option value="newest">Newest</option>
+              </select>
+            </div>
+
+            <button type="button" id="clear-filters-btn" class="btn btn-outline btn-sm">Clear filters</button>
+          </div>
         </div>
 
         <div id="product-grid" class="product-grid"></div>
 
         <div id="empty-catalog-state" class="empty-state" hidden>
-          <p id="empty-catalog-message" class="empty-state-message">No products match your current filter or search.</p>
-          <button type="button" id="reset-filters-btn" class="btn btn-outline">Reset filters</button>
+          <p>No products match your selected filters.</p>
+          <button type="button" id="reset-empty-btn" class="btn btn-outline">Clear all filters</button>
         </div>
       </div>
     </section>
 
-    <section id="about" class="trust-section" aria-labelledby="trust-heading">
+    <!-- G. New Arrivals -->
+    <section id="new-arrivals" class="section-block section-alt" aria-labelledby="new-arrivals-heading">
       <div class="container">
-        <h2 id="trust-heading" class="sr-only">Store information</h2>
-        <div class="trust-grid">
-          <article class="trust-card">
-            <h3>Transparent INR Pricing</h3>
-            <p>All catalog prices are displayed in Indian Rupees (₹) with automatic subtotal calculation in your cart.</p>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Just Landed</p>
+            <h2 id="new-arrivals-heading" class="section-title">New Arrivals</h2>
+          </div>
+          <a href="#shop" class="text-link">Browse full catalog &rarr;</a>
+        </div>
+        <div id="new-arrivals-grid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- H. Why Choose Cartlane? -->
+    <section class="section-block" aria-labelledby="benefits-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Our Standards</p>
+            <h2 id="benefits-heading" class="section-title">Why Choose Cartlane</h2>
+          </div>
+        </div>
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <h3>Quality Materials</h3>
+            <p>Full-grain leather, stoneware clay, solid timber, and brushed aluminum selected for longevity.</p>
           </article>
-          <article class="trust-card">
-            <h3>Persistent Local Cart</h3>
-            <p>Your cart items and quantities are saved automatically in browser LocalStorage across page reloads.</p>
+          <article class="benefit-card">
+            <h3>Secure Demo Checkout</h3>
+            <p>Multi-step checkout preview with strict form validation and zero real payment collection.</p>
           </article>
-          <article class="trust-card">
-            <h3>Frontend Checkout Preview</h3>
-            <p>Review your complete order summary and test form validation safely without processing real payments.</p>
+          <article class="benefit-card">
+            <h3>Easy Returns Policy</h3>
+            <p>Clear 14-day return preview information shown directly inside every product detail view.</p>
+          </article>
+          <article class="benefit-card">
+            <h3>Reliable Delivery</h3>
+            <p>Transparent shipping calculation with complimentary delivery above ₹1,999 in the cart.</p>
+          </article>
+          <article class="benefit-card">
+            <h3>Dedicated Support</h3>
+            <p>Accessible navigation, instant wishlist saving, and responsive assistance across all devices.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- I. Trending Collection -->
+    <section id="trending" class="section-block section-alt" aria-labelledby="trending-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Editorial Picks</p>
+            <h2 id="trending-heading" class="section-title">Trending Collection</h2>
+          </div>
+        </div>
+        <div id="trending-grid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- Recently Viewed Products -->
+    <section id="recently-viewed-section" class="section-block" aria-labelledby="recent-heading" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Your History</p>
+            <h2 id="recent-heading" class="section-title">Recently Viewed</h2>
+          </div>
+        </div>
+        <div id="recently-viewed-grid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- J. Customer Reviews (Sample/Demo) -->
+    <section class="section-block section-alt" aria-labelledby="reviews-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Sample Customer Reviews (Demo)</p>
+            <h2 id="reviews-heading" class="section-title">What shoppers appreciate</h2>
+          </div>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card">
+            <p class="review-stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <p class="review-text">"The leather tote holds a 14-inch laptop cleanly without losing its shape on daily commutes."</p>
+            <p class="review-meta"><strong>Ananya Rao</strong> · Purchased: Heritage Leather Tote</p>
+          </article>
+          <article class="review-card">
+            <p class="review-stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <p class="review-text">"Solid weight on the aluminum laptop stand and the stoneware mug keeps coffee warm through morning standups."</p>
+            <p class="review-meta"><strong>Rohan Kulkarni</strong> · Purchased: Anodized Laptop Stand</p>
+          </article>
+          <article class="review-card">
+            <p class="review-stars" aria-label="4.5 out of 5 stars">★★★★★</p>
+            <p class="review-text">"Compact travel pouch keeps all charging cables and adapters neatly separated in one place."</p>
+            <p class="review-meta"><strong>Meera Nair</strong> · Purchased: Structured Travel Organizer</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- L. Editorial Brand Section -->
+    <section id="about-brand" class="section-block" aria-labelledby="brand-story-heading">
+      <div class="container brand-story-grid">
+        <div class="brand-story-media">
+          <img
+            src="assets/brand-story.jpg"
+            alt="Artisan ceramic studio representing Cartlane's focus on tactile everyday objects"
+            loading="lazy"
+          />
+        </div>
+        <div class="brand-story-copy">
+          <p class="eyebrow">About Cartlane</p>
+          <h2 id="brand-story-heading" class="section-title">Fewer things, made with greater care.</h2>
+          <p>
+            Cartlane was conceived as a calm alternative to cluttered online marketplaces. Every object in our catalog is chosen for daily utility—whether you are setting up a quiet home desk, packing for a weekend trip, or simplifying your morning routine.
+          </p>
+          <p>
+            This storefront is a complete frontend e-commerce demonstration showcasing dynamic catalog rendering, persistent LocalStorage cart and wishlist state, multi-criteria filtering, and a multi-step checkout preview.
+          </p>
+          <a href="#shop" class="btn btn-outline">Explore the Catalog</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- K. Newsletter Subscription -->
+    <section class="newsletter-section" aria-labelledby="newsletter-heading">
+      <div class="container newsletter-box">
+        <div>
+          <h2 id="newsletter-heading" class="section-title">Stay informed on new releases</h2>
+          <p class="section-subtitle">Frontend demo newsletter—receive simulated release notes without sending real emails.</p>
+        </div>
+        <form id="newsletter-form" class="newsletter-form" novalidate>
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <div class="newsletter-row">
+            <input id="newsletter-email" type="email" placeholder="Enter your email address..." required />
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </div>
+          <p id="newsletter-feedback" class="newsletter-feedback" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
 
+  <!-- M. Professional Footer -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
@@ -178,133 +413,252 @@
           </svg>
           <span class="brand-name">Cartlane</span>
         </a>
-        <p class="footer-tagline">An independent mini e-commerce showcase of thoughtful everyday goods.</p>
+        <p class="footer-tagline">Modern lifestyle storefront demonstration built with HTML5, CSS3, and Vanilla JavaScript.</p>
       </div>
 
       <div class="footer-col">
-        <h3 class="footer-heading">Navigation</h3>
+        <h3 class="footer-heading">Shop</h3>
         <ul class="footer-links">
-          <li><a href="#shop">Shop</a></li>
-          <li><a href="#categories">Categories</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#top">Back to top</a></li>
+          <li><a href="#shop">All Products</a></li>
+          <li><a href="#best-sellers">Best Sellers</a></li>
+          <li><a href="#new-arrivals">New Arrivals</a></li>
+          <li><a href="#trending">Trending</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h3 class="footer-heading">Categories</h3>
+        <h3 class="footer-heading">Customer Service</h3>
         <ul class="footer-links">
-          <li><button type="button" class="footer-cat-link" data-category="Accessories">Accessories</button></li>
-          <li><button type="button" class="footer-cat-link" data-category="Home & Living">Home &amp; Living</button></li>
-          <li><button type="button" class="footer-cat-link" data-category="Tech Essentials">Tech Essentials</button></li>
-          <li><button type="button" class="footer-cat-link" data-category="Lifestyle">Lifestyle</button></li>
+          <li><button type="button" class="footer-demo-btn" data-info="Shipping & Returns">Shipping &amp; Returns (Demo)</button></li>
+          <li><button type="button" class="footer-demo-btn" data-info="Contact Support">Contact Us (Demo)</button></li>
+          <li><button type="button" class="footer-demo-btn" data-info="Privacy Policy">Privacy Policy (Demo)</button></li>
+          <li><button type="button" class="footer-demo-btn" data-info="Terms & Conditions">Terms &amp; Conditions (Demo)</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">About &amp; Social</h3>
+        <ul class="footer-links">
+          <li><a href="#about-brand">About Cartlane</a></li>
+          <li><button type="button" class="footer-demo-btn" data-info="Instagram (Demo)">Instagram (Demo)</button></li>
+          <li><button type="button" class="footer-demo-btn" data-info="Pinterest (Demo)">Pinterest (Demo)</button></li>
+          <li><a href="#top">Back to top &uarr;</a></li>
         </ul>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      <p class="copyright">&copy; <span id="current-year"></span> Cartlane. Frontend mini e-commerce demonstration.</p>
+      <p class="copyright">&copy; <span id="current-year"></span> Cartlane. Frontend E-Commerce Demonstration.</p>
     </div>
   </footer>
 
-  <!-- Shopping Cart Drawer -->
-  <div id="cart-backdrop" class="drawer-backdrop" hidden></div>
-  <aside
-    id="cart-drawer"
-    class="cart-drawer"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="cart-drawer-title"
-    hidden
-  >
+  <!-- Wishlist Drawer -->
+  <div id="wishlist-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="wishlist-drawer" class="side-drawer" role="dialog" aria-modal="true" aria-labelledby="wishlist-title" hidden>
     <div class="drawer-header">
-      <h2 id="cart-drawer-title" class="drawer-title">Your Cart (<span id="drawer-item-count">0</span>)</h2>
-      <button type="button" id="close-cart-btn" class="close-btn" aria-label="Close shopping cart">&times;</button>
+      <h2 id="wishlist-title" class="drawer-title">Wishlist (<span id="wishlist-drawer-count">0</span>)</h2>
+      <button type="button" id="close-wishlist-btn" class="close-btn" aria-label="Close wishlist">&times;</button>
     </div>
-
-    <div id="cart-body" class="drawer-body">
-      <ul id="cart-items-list" class="cart-items-list"></ul>
-
-      <div id="empty-cart-state" class="empty-cart-state" hidden>
-        <p>Your cart is currently empty.</p>
-        <button type="button" id="continue-shopping-btn" class="btn btn-outline">Continue Shopping</button>
+    <div class="drawer-body">
+      <ul id="wishlist-items-list" class="drawer-items-list"></ul>
+      <div id="empty-wishlist-state" class="empty-drawer-state" hidden>
+        <p>Your wishlist is empty. Save items you like while browsing.</p>
+        <button type="button" id="wishlist-browse-btn" class="btn btn-outline">Browse Products</button>
       </div>
-    </div>
-
-    <div class="drawer-footer">
-      <div class="subtotal-row">
-        <span>Subtotal</span>
-        <strong id="cart-subtotal">₹0</strong>
-      </div>
-      <p class="drawer-note">Frontend preview. Prices shown in INR (₹).</p>
-      <button type="button" id="open-checkout-btn" class="btn btn-primary btn-full" disabled>Checkout</button>
     </div>
   </aside>
 
-  <!-- Checkout Preview Modal -->
-  <div id="checkout-backdrop" class="modal-backdrop" hidden></div>
-  <section
-    id="checkout-modal"
-    class="checkout-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="checkout-modal-title"
-    hidden
-  >
-    <div class="modal-header">
-      <h2 id="checkout-modal-title" class="modal-title">Checkout Preview</h2>
-      <button type="button" id="close-checkout-btn" class="close-btn" aria-label="Close checkout preview">&times;</button>
+  <!-- Shopping Cart Drawer -->
+  <div id="cart-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="cart-drawer" class="side-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="drawer-header">
+      <h2 id="cart-title" class="drawer-title">Your Cart (<span id="drawer-item-count">0</span>)</h2>
+      <div class="drawer-header-actions">
+        <button type="button" id="clear-cart-btn" class="clear-cart-link" hidden>Clear all</button>
+        <button type="button" id="close-cart-btn" class="close-btn" aria-label="Close shopping cart">&times;</button>
+      </div>
     </div>
+    <div class="drawer-body">
+      <ul id="cart-items-list" class="drawer-items-list"></ul>
+      <div id="empty-cart-state" class="empty-drawer-state" hidden>
+        <p>Your shopping cart is currently empty.</p>
+        <button type="button" id="continue-shopping-btn" class="btn btn-outline">Continue Shopping</button>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <div class="cart-calc-rows">
+        <div class="calc-row"><span>Subtotal</span><span id="cart-subtotal">₹0</span></div>
+        <div class="calc-row"><span>Savings</span><span id="cart-savings" class="text-accent">−₹0</span></div>
+        <div class="calc-row"><span>Shipping</span><span id="cart-shipping">₹0</span></div>
+        <div class="calc-row calc-total"><span>Total</span><strong id="cart-total">₹0</strong></div>
+      </div>
+      <p class="drawer-note">Complimentary shipping on orders ₹1,999 and above. Frontend demo.</p>
+      <button type="button" id="open-checkout-btn" class="btn btn-primary btn-full" disabled>Proceed to Checkout</button>
+    </div>
+  </aside>
 
-    <div id="checkout-content" class="modal-body">
-      <div class="order-summary-box">
-        <h3 class="summary-heading">Order Summary</h3>
-        <ul id="checkout-summary-list" class="summary-list"></ul>
-        <div class="summary-totals">
-          <div class="summary-row">
-            <span>Subtotal</span>
-            <span id="checkout-subtotal">₹0</span>
+  <!-- Product Quick-View / Detail Modal -->
+  <div id="quickview-backdrop" class="modal-backdrop" hidden></div>
+  <section id="quickview-modal" class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
+    <div class="modal-header">
+      <h2 id="qv-title" class="modal-title">Product Details</h2>
+      <button type="button" id="close-qv-btn" class="close-btn" aria-label="Close product details">&times;</button>
+    </div>
+    <div class="modal-body qv-body">
+      <div class="qv-grid">
+        <div class="qv-gallery">
+          <img id="qv-image" src="" alt="" />
+        </div>
+        <div class="qv-info">
+          <p id="qv-category" class="product-category"></p>
+          <h3 id="qv-name" class="qv-name"></h3>
+          <p id="qv-rating" class="qv-rating"></p>
+          <div class="qv-price-row">
+            <strong id="qv-price" class="qv-price"></strong>
+            <span id="qv-original-price" class="price-original" hidden></span>
+            <span id="qv-discount" class="discount-tag" hidden></span>
           </div>
-          <div class="summary-row summary-total">
-            <span>Total</span>
-            <strong id="checkout-total">₹0</strong>
+          <p id="qv-desc" class="qv-desc"></p>
+
+          <div id="qv-variants-wrap" class="qv-variants" hidden>
+            <span class="variant-label">Option:</span>
+            <div id="qv-variants-list" class="variant-pills" role="group" aria-label="Product options"></div>
+          </div>
+
+          <div class="qv-actions-row">
+            <div class="qty-group">
+              <button type="button" id="qv-qty-dec" class="qty-btn" aria-label="Decrease quantity">−</button>
+              <span id="qv-qty-val" class="qty-value">1</span>
+              <button type="button" id="qv-qty-inc" class="qty-btn" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" id="qv-add-btn" class="btn btn-primary">Add to Cart</button>
+            <button type="button" id="qv-buy-btn" class="btn btn-outline">Buy Now</button>
+          </div>
+
+          <div class="qv-policies">
+            <p><strong>Delivery:</strong> Estimated 3–5 business days (Demo estimate).</p>
+            <p><strong>Returns:</strong> 14-day unused return window (Demo policy).</p>
           </div>
         </div>
       </div>
 
-      <form id="checkout-form" class="checkout-form" novalidate>
-        <div class="form-field">
-          <label for="customer-name">Full Name</label>
-          <input id="customer-name" name="customerName" type="text" autocomplete="name" required />
-          <p id="name-error" class="field-error" role="alert"></p>
-        </div>
-
-        <div class="form-field">
-          <label for="customer-email">Email Address</label>
-          <input id="customer-email" name="customerEmail" type="email" autocomplete="email" required />
-          <p id="email-error" class="field-error" role="alert"></p>
-        </div>
-
-        <div class="form-field">
-          <label for="customer-address">Delivery Address</label>
-          <textarea id="customer-address" name="customerAddress" rows="3" autocomplete="street-address" required></textarea>
-          <p id="address-error" class="field-error" role="alert"></p>
-        </div>
-
-        <p class="demo-disclaimer">This is a frontend demonstration. No real payment is collected or processed.</p>
-
-        <button type="submit" id="place-order-btn" class="btn btn-primary btn-full">Place Demo Order</button>
-      </form>
+      <div id="qv-related-wrap" class="qv-related" hidden>
+        <h4 class="qv-related-title">Related Products</h4>
+        <div id="qv-related-grid" class="qv-related-grid"></div>
+      </div>
     </div>
+  </section>
+
+  <!-- Multi-Step Checkout Preview Modal -->
+  <div id="checkout-backdrop" class="modal-backdrop" hidden></div>
+  <section id="checkout-modal" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="checkout-title" hidden>
+    <div class="modal-header">
+      <h2 id="checkout-title" class="modal-title">Checkout Preview</h2>
+      <button type="button" id="close-checkout-btn" class="close-btn" aria-label="Close checkout">&times;</button>
+    </div>
+
+    <div id="checkout-steps-bar" class="checkout-steps-bar" aria-label="Checkout progress">
+      <span class="step-pill is-active" data-step="1">1. Customer</span>
+      <span class="step-pill" data-step="2">2. Shipping</span>
+      <span class="step-pill" data-step="3">3. Review &amp; Pay (Demo)</span>
+    </div>
+
+    <form id="checkout-form" class="modal-body" novalidate>
+      <!-- Step 1 -->
+      <div class="checkout-step" data-step="1">
+        <div class="form-field">
+          <label for="co-name">Full Name</label>
+          <input id="co-name" type="text" autocomplete="name" required />
+          <p id="co-name-err" class="field-error" role="alert"></p>
+        </div>
+        <div class="form-field">
+          <label for="co-email">Email Address</label>
+          <input id="co-email" type="email" autocomplete="email" required />
+          <p id="co-email-err" class="field-error" role="alert"></p>
+        </div>
+        <div class="form-field">
+          <label for="co-phone">Phone Number</label>
+          <input id="co-phone" type="tel" autocomplete="tel" placeholder="10-digit mobile number" required />
+          <p id="co-phone-err" class="field-error" role="alert"></p>
+        </div>
+        <button type="button" id="co-next-1" class="btn btn-primary btn-full">Continue to Shipping</button>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="checkout-step" data-step="2" hidden>
+        <div class="form-field">
+          <label for="co-address">Street Address</label>
+          <textarea id="co-address" rows="2" autocomplete="street-address" required></textarea>
+          <p id="co-address-err" class="field-error" role="alert"></p>
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="co-city">City</label>
+            <input id="co-city" type="text" autocomplete="address-level2" required />
+            <p id="co-city-err" class="field-error" role="alert"></p>
+          </div>
+          <div class="form-field">
+            <label for="co-postal">Postal Code</label>
+            <input id="co-postal" type="text" autocomplete="postal-code" required />
+            <p id="co-postal-err" class="field-error" role="alert"></p>
+          </div>
+        </div>
+        <div class="step-actions">
+          <button type="button" id="co-back-2" class="btn btn-outline">Back</button>
+          <button type="button" id="co-next-2" class="btn btn-primary">Review Order</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="checkout-step" data-step="3" hidden>
+        <div class="order-summary-box">
+          <h3 class="summary-heading">Order Summary</h3>
+          <ul id="checkout-summary-list" class="summary-list"></ul>
+          <div class="summary-totals">
+            <div class="summary-row"><span>Subtotal</span><span id="co-subtotal">₹0</span></div>
+            <div class="summary-row"><span>Shipping</span><span id="co-shipping">₹0</span></div>
+            <div class="summary-row summary-total"><span>Total</span><strong id="co-total">₹0</strong></div>
+          </div>
+        </div>
+
+        <fieldset class="payment-fieldset">
+          <legend>Demo Payment Method (No real charge)</legend>
+          <label class="radio-option"><input type="radio" name="demoPayment" value="UPI (Demo)" checked /> UPI (Frontend Demo)</label>
+          <label class="radio-option"><input type="radio" name="demoPayment" value="Card (Demo)" /> Credit / Debit Card (Frontend Demo)</label>
+          <label class="radio-option"><input type="radio" name="demoPayment" value="Cash on Delivery (Demo)" /> Cash on Delivery (Frontend Demo)</label>
+        </fieldset>
+
+        <p class="demo-disclaimer">Frontend demonstration only. No real payment is processed and no card details are collected.</p>
+
+        <div class="step-actions">
+          <button type="button" id="co-back-3" class="btn btn-outline">Back</button>
+          <button type="submit" id="place-order-btn" class="btn btn-primary">Place Demo Order</button>
+        </div>
+      </div>
+    </form>
 
     <div id="checkout-confirmation" class="modal-body checkout-confirmation" hidden>
       <p class="confirmation-status">Demo order placed successfully. No payment was processed.</p>
       <p class="confirmation-ref">Reference: <strong id="order-ref-code"></strong></p>
       <p id="confirmation-customer-note" class="confirmation-note"></p>
-      <button type="button" id="confirmation-done-btn" class="btn btn-primary btn-full">Back to Store</button>
+      <button type="button" id="confirmation-done-btn" class="btn btn-primary btn-full">Return to Store</button>
     </div>
   </section>
 
+  <!-- Info / Account Demo Modal -->
+  <div id="info-backdrop" class="modal-backdrop" hidden></div>
+  <section id="info-modal" class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="info-modal-title" hidden>
+    <div class="modal-header">
+      <h2 id="info-modal-title" class="modal-title">Notice</h2>
+      <button type="button" id="close-info-btn" class="close-btn" aria-label="Close notice">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p id="info-modal-text"></p>
+      <button type="button" id="ok-info-btn" class="btn btn-primary btn-full">Close</button>
+    </div>
+  </section>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
   <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <script src="script.js"></script>
