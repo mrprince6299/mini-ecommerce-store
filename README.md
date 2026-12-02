@@ -40,4 +40,4 @@ Then open `http://localhost:4176` in your browser.
 ## Live Demo
 
 - GitHub: `https://github.com/mrprince6299/mini-ecommerce-store`
-- Live Website: *(updated after Vercel deployment)*
+- Live Website: `https://mini-ecommerce-store-khaki.vercel.app`
